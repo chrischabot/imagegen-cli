@@ -92,6 +92,7 @@ pub struct Client {
 
 impl Client {
     pub fn new(api_key: String, base_url: Option<String>, timeout_secs: u64) -> Result<Self> {
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http = reqwest::blocking::Client::builder()
             .timeout(Duration::from_secs(timeout_secs))
             .user_agent(concat!("imagegen-cli/", env!("CARGO_PKG_VERSION")))
